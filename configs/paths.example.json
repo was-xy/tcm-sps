@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy to configs/paths.json and set local dataset directories. Relative paths resolve from the repo root; ~ is expanded. Leave unused optional roots empty (\"\").",
+  "pastis_root": "./data_roots/PASTIS-R",
+  "norm": {
+    "S2": "./configs/norm/pastis/NORM_PARCEL_S2_clean.json",
+    "S1A": "./configs/norm/pastis/NORM_PARCEL_S1A_clean.json",
+    "S1D": "./configs/norm/pastis/NORM_PARCEL_S1D_clean.json"
+  },
+  "sodas_root": "",
+  "sodas_split": "split_4yr_2017-2020_test2021.json",
+  "planteur_root": "",
+  "planteur_norm": "./analysis/planteur_norm_S1dB.json",
+  "fm_cache": "",
+  "fm_weights": "",
+  "results": "./results",
+  "analysis": "./analysis"
+}

@@ -1,0 +1,47 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Local OS and editor metadata
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets
+.env
+.env.*
+
+# Local dataset paths, outputs, and analysis artifacts
+configs/paths.json
+data_roots/
+results/
+analysis/
+*.log.tmp
+
+# Binary model checkpoints and serialized archives (distributed via GitHub Releases)
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.npz
+*.npy
+*.nc
+*.tar
+*.tar.gz
+*.tgz
+*.zip

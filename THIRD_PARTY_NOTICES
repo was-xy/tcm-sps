@@ -1,0 +1,98 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+This repository incorporates adapted code from the following open-source projects.
+No third-party datasets or external pretrained model weights are redistributed here.
+
+================================================================================
+1. utae-paps (MIT License)
+================================================================================
+- Repository:   https://github.com/VSainteuf/utae-paps
+- Commit SHA:   987874e27a98bb399277f2d55eb010744d26f881
+- License:      MIT
+- Copyright:    Copyright (c) 2021 VSainteuf
+                Nested upstream attributions preserved from utae-paps:
+                  * ConvLSTM: https://github.com/TUM-LMF/MTLCC-pytorch/blob/master/src/models/convlstm/convlstm.py
+                    (authors: TUM-LMF, MIT License)
+                  * UNet3D: https://github.com/roserustowicz/crop-type-mapping/
+                    ("Semantic Segmentation of crop type in Africa: A novel Dataset and analysis of
+                    deep learning methods", R.M. Rustowicz et al., 2019; distributed inside utae-paps
+                    under MIT; note that the original repository contains no standalone LICENSE file)
+- Local files:  models/utae.py, models/ltae.py, models/blocks.py,
+                models/official_backbones.py
+- Status:       Modified
+- Modifications:
+  * Added `stem="none"` option for U-TAE and RecUNet to accept pre-compressed
+    K-window feature maps directly.
+  * Updated LTAE2d input GroupNorm to compute statistics over valid (unpadded)
+    time steps only.
+  * Removed redundant all-zero dry-run forward pass in TemporallySharedBlock.
+  * Added `hold_padded=True` in ConvLSTM to retain each sample's last valid
+    hidden state on padded batches (unchanged when unpadded).
+  * Avoided in-place mutation of caller input tensors in UNet3D.
+
+Full upstream license text:
+
+MIT License
+
+Copyright (c) 2021 VSainteuf
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. DeepSatModels / TSViT (Apache License 2.0)
+================================================================================
+- Repository:   https://github.com/michaeltrs/DeepSatModels
+- Commit SHA:   53e655936be088522ec419b3ead38684c20ae1ec
+- License:      Apache-2.0
+- Copyright:    Copyright (c) 2023 Michail Tarasiou
+                (upstream README.md states: "Copyright © 2023 by Michail Tarasiou")
+- Upstream NOTICE file: None present at the pinned commit.
+- Local files:  models/tsvit.py
+- Status:       Modified (see file header notice per Apache-2.0 Section 4(b))
+- Modifications:
+  * Removed einops dependency using standard PyTorch tensor operations.
+  * Replaced explicit einsum + softmax with PyTorch scaled_dot_product_attention.
+  * Added key padding masks to temporal self-attention for padded batches
+    (unchanged when unpadded).
+  * Read day-of-year indices directly from dataset date coordinates and added
+    TSViTSpatial wrapper for compressed K-window maps.
+
+Full upstream license text:
+See the root LICENSE file in this repository, which contains the verbatim text
+of the Apache License, Version 2.0 (Sections 1 through 9).
+
+================================================================================
+3. External Datasets, Derived Scalar Statistics, and Optional Packages
+================================================================================
+No raw datasets or external pretrained model weights are redistributed here.
+External resources remain governed by their respective upstream licenses:
+- PASTIS-R (Garnot et al., 2022; CC-BY-4.0; https://doi.org/10.5281/zenodo.5735646)
+  Note: `configs/norm/pastis/NORM_PARCEL_{S2,S1A,S1D}_clean.json` contain only
+  author-computed per-fold channel mean, std, and valid pixel count scalars
+  derived from PASTIS-R (excluding -10000 fill frames), attributed under CC-BY-4.0.
+- SODAS (Villarroya-Carpio et al., 2026; CC-BY-4.0; https://doi.org/10.1038/s41597-026-07419-5)
+  Note: The companion GitHub Release archive `sodas_reference.zip` contains only
+  author-computed patch metadata, split indices, train-split channel mean/std scalars,
+  class names, and array fingerprints derived from SODAS (no raw imagery), attributed
+  under CC-BY-4.0.
+- PLANTEUR (Wolters et al., 2026; dataset ODC-BY / code MIT; https://github.com/allenai/planteur-benchmark)
+- OlmoEarth-v1.2 weights (Herzog et al., 2025; Tseng et al., 2026; OlmoEarth Artifact License;
+  https://huggingface.co/allenai/OlmoEarth-v1_2-Base and OlmoEarth-v1_2-Tiny)
+- Optional external PyPI package (not vendored): `olmoearth-pretrain-minimal==0.1.5` (Apache-2.0)
+  used only when running `fm/extract.py`.
